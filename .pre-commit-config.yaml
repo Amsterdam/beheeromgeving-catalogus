@@ -24,13 +24,13 @@ repos:
         - --py314-plus
         - --keep-runtime-typing
   - repo: https://github.com/adamchainz/django-upgrade
-    rev: "1.28.0"
+    rev: "1.33.0"
     hooks:
       - id: django-upgrade
         args:
           - --target-version=5.0
   - repo: https://github.com/astral-sh/ruff-pre-commit
-    rev: v0.14.14
+    rev: v0.17.6
     hooks:
       - id: ruff-check
         args:
@@ -43,7 +43,7 @@ repos:
         - --config=pyproject.toml
         - --exit-non-zero-on-format
   - repo: https://github.com/astral-sh/ty-pre-commit
-    rev: v0.0.89
+    rev: v1.2.0
     hooks:
       - id: ty
         verbose: true
