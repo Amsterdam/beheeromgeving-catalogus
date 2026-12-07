@@ -1,5 +1,3 @@
-from __future__ import annotations
-
 from django.contrib.postgres.fields import ArrayField
 from django.core.validators import EmailValidator
 from django.db import models
