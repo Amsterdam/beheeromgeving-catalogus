@@ -21,8 +21,8 @@ jobs:
       fail-fast: false
       matrix:
         postgres-version:
-          - 14
           - 17
+          - 18
     env:
       INITIALIZE_DB: false
       POSTGRES_VERSION: ${{ matrix.postgres-version }}
