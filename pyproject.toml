@@ -17,6 +17,7 @@ dependencies = [
     "django-healthchecks==1.6.0",
     "djangorestframework==3.18.3",
     "drf-spectacular==0.30.0",
+    "email-validator>=2.3.0",
     "psycopg==3.3.9",
     "pydantic[email]==2.14.4",
     "python-dateutil==4.0.0",
