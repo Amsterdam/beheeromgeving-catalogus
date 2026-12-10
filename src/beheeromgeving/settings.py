@@ -135,7 +135,7 @@ else:
     DATABASES: dict[str, Any] = {
         "default": env.db_url(
             "DATABASE_URL",
-            default="postgres://postgres:insecure@localhost:5416/beheeromgeving",
+            default="postgres://postgres:insecure@localhost:5420/beheeromgeving",
             engine="django.db.backends.postgresql",
         ),
     }

@@ -4,7 +4,7 @@ from pathlib import Path
 from integration_tests.exceptions import ImproperlyConfigured
 
 CLOUD_ENV = os.environ.get("CLOUD_ENV", "default").lower()
-CATALOGUS_URL = os.environ.get("CATALOGUS_URL", "http://localhost:8096")
+CATALOGUS_URL = os.environ.get("CATALOGUS_URL", "http://localhost:8020")
 DEBUG = os.environ.get("DEBUG", False)
 LOG_LEVEL = os.environ.get("LOG_LEVEL", "DEBUG" if DEBUG else "INFO").upper()
 ALLOWED_FAILURES = int(os.environ.get("ALLOWED_FAILURES", 0))
