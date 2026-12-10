@@ -14,6 +14,20 @@ if TYPE_CHECKING:
     from beheeromgeving.models import DataContract as ORMDataContract
     from beheeromgeving.models import Product as ORMProduct
 
+ALLOWED_EXTENSIONS = (
+    ".docx",
+    ".pdf",
+    ".csv",
+    ".txt",
+    ".json",
+    ".geojson",
+    ".xlsx",
+    ".zip",
+    ".shp",
+    ".dgn",
+    ".gpkg",
+)
+
 
 @overload
 def to_response_object(obj: Sequence[BaseObject], dto_type: str | None = None) -> list[dict]: ...
@@ -142,11 +156,21 @@ class SetState(ModelMixin, BaseModel):
 class DistributionCreateOrUpdate(ModelMixin, BaseModel):
     access_url: str | None = None
     download_url: str | None = None
-    format: str | None = None
+    format: enums.FileFormatType | None = None
     filename: str | None = None
     type: enums.DistributionType | None = None
     refresh_period: RefreshPeriod | None = None  # Hoort volgens DCAT op Dataset
     crs: list[enums.CoordRefSystem] | None = None
+
+    @field_validator("filename")
+    def validate_filename_extension(cls, value: str) -> str | None:
+        """Check if the filename has an extension equal to one of the accepted formats"""
+        if value is not None and not value.lower().endswith(ALLOWED_EXTENSIONS):
+            raise ValueError(
+                f"Filename must end with one of the following "
+                f"extensions: {''.join(ALLOWED_EXTENSIONS)}"
+            )
+        return value
 
 
 class Distribution(IdMixin, DistributionCreateOrUpdate):

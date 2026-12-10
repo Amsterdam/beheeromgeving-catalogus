@@ -2511,7 +2511,7 @@ class TestViews:
     def test_distribution_create(self, orm_product, orm_team, client_with_token):
         contract = orm_product.contracts.filter(publication_status="D").first()
         assert contract is not None
-        data = {"format": "TEST", "type": "F"}
+        data = {"format": "pdf", "type": "F"}
         response = client_with_token([orm_team.scope]).post(
             f"/products/{orm_product.id}/contracts/{contract.id}/distributions",
             data=data,
@@ -2546,29 +2546,41 @@ class TestViews:
 
     def test_distribution_create_not_allowed(self, orm_product, orm_other_team, client_with_token):
         contract_id = orm_product.contracts.first().id
-        data = {"format": "TEST", "type": "F"}
+        data = {"format": "csv", "type": "F"}
         response = client_with_token([orm_other_team.scope]).post(
             f"/products/{orm_product.id}/contracts/{contract_id}/distributions",
             data=data,
         )
         assert response.status_code == 403
 
+    def test_distribution_invalid_filename_extension(
+        self, orm_product, orm_other_team, client_with_token
+    ):
+        contract_id = orm_product.contracts.first().id
+        data = {"format": "csv", "type": "F", "filename": "test.invalid"}
+        response = client_with_token([orm_other_team.scope]).post(
+            f"/products/{orm_product.id}/contracts/{contract_id}/distributions",
+            data=data,
+        )
+        assert response.status_code == 400
+        assert "Filename must end with one of the following extensions" in response.data
+
     def test_distribution_update(self, orm_draft_product, orm_team, client_with_token):
         contract_id = orm_draft_product.contracts.first().id
         distribution_id = orm_draft_product.contracts.first().distributions.first().id
-        data = {"format": "TEST", "type": "F"}
+        data = {"format": "json", "type": "F"}
         response = client_with_token([orm_team.scope]).patch(
             f"/products/{orm_draft_product.id}/contracts/{contract_id}/distributions/{distribution_id}",
             data=data,
         )
         assert response.status_code == 200
-        assert response.data["format"] == "TEST"
+        assert response.data["format"] == "json"
 
     def test_distribution_patch_and_then_get(self, orm_draft_product, orm_team, client_with_token):
         contract_id = orm_draft_product.contracts.first().id
         distribution_id = orm_draft_product.contracts.first().distributions.first().id
         data = {
-            "format": "TEST",
+            "format": "csv",
             "type": "F",
             "filename": "test.csv",
             "refresh_period": {"frequency": 3, "unit": "DAY"},
@@ -2589,7 +2601,7 @@ class TestViews:
     def test_distribution_update_not_allowed(self, orm_draft_product, client_with_token):
         contract_id = orm_draft_product.contracts.first().id
         distribution_id = orm_draft_product.contracts.first().distributions.first().id
-        data = {"format": "TEST", "type": "F"}
+        data = {"format": "docx", "type": "F"}
         response = client_with_token([]).patch(
             f"/products/{orm_draft_product.id}/contracts/{contract_id}/distributions/{distribution_id}",
             data=data,
