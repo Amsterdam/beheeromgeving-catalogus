@@ -36,7 +36,7 @@ You can use uv to start the services:
 
 ```shell
 docker compose up -d -f ../docker-compose.yml
-export CATALOGUS_URL=http://localhost:8096
+export CATALOGUS_URL=http://localhost:8020
 ```
 
 ```shell

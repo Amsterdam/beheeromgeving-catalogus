@@ -17,7 +17,8 @@ Run docker compose:
 docker compose up --watch
 ```
 
-Navigate to `localhost:8096`.
+Navigate to `localhost:8020`. PostgreSQL is available on host port `5420`.
+The debug Compose override exposes debugpy on host port `8021`.
 
 ## Using Local Python
 
@@ -30,7 +31,7 @@ make install  # installs all packages and pre-commit hooks.
 Start the Django application:
 
 ```shell
-uv run ./src/manage.py runserver localhost:8096
+uv run ./src/manage.py runserver localhost:8020
 ```
 
 # Developer Notes
