@@ -936,6 +936,18 @@ class TestViews:
             in response.data
         )
 
+    def test_product_update_fails_with_invalid_email(
+        self, orm_team, orm_draft_product, client_with_token
+    ):
+        response = client_with_token([orm_team.scope]).patch(
+            f"/products/{orm_draft_product.id}",
+            data={
+                "data_steward": "newmail@steward",
+            },
+        )
+        assert response.status_code == 400, response.data
+        assert "value is not a valid email address" in response.data
+
     def test_product_update_type_fails_for_product_with_multiple_distributions(
         self, orm_team, orm_draft_product, client_with_token
     ):
@@ -1740,6 +1752,17 @@ class TestViews:
         )
         assert response.status_code == 400
         assert orm_product.contracts.first().name != "New Name"
+
+    def test_contract_update_fails_for_invalid_retainment_period(
+        self, orm_draft_product, orm_team, client_with_token
+    ):
+        contract_id = orm_draft_product.contracts.first().id
+        response = client_with_token([orm_team.scope]).patch(
+            f"/products/{orm_draft_product.id}/contracts/{contract_id}",
+            data={"name": "New Name", "retainment_period": -3},
+        )
+        assert response.status_code == 400
+        assert "Input should be greater than or equal to 0" in response.data
 
     def test_contract_patch_updates_contract_timestamp_only(
         self, orm_draft_product, orm_team, client_with_token

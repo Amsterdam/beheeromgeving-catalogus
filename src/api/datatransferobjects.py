@@ -4,7 +4,7 @@ from collections.abc import Sequence
 from datetime import date, datetime
 from typing import TYPE_CHECKING, Literal, overload
 
-from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
+from pydantic import BaseModel, ConfigDict, EmailStr, Field, field_validator, model_validator
 
 from domain.base import BaseObject
 from domain.product import enums, objects
@@ -83,8 +83,8 @@ class TeamCreate(ModelMixin, BaseModel):
     name: str
     acronym: str
     po_name: str
-    po_email: str
-    contact_email: str
+    po_email: EmailStr | Literal[""]
+    contact_email: EmailStr | Literal[""]
     scope: str
 
 
@@ -95,7 +95,7 @@ class Team(IdMixin, ModelMixin, BaseModel):
     name: str
     acronym: str
     po_name: str
-    contact_email: str
+    contact_email: EmailStr | Literal[""]
     scope: str
 
 
@@ -106,8 +106,8 @@ class TeamPartial(ModelMixin, BaseModel):
     description: str | None = None
     acronym: str | None = None
     po_name: str | None = None
-    po_email: str | None = None
-    contact_email: str | None = None
+    po_email: EmailStr | Literal[""] | None = None
+    contact_email: EmailStr | Literal[""] | None = None
     scope: str | None = None
 
 
@@ -174,7 +174,7 @@ class DataContractCreateOrUpdate(ModelMixin, BaseModel):
     scopes: list[str] | None = None
     confidentiality: enums.ConfidentialityLevel | None = None
     start_date: date | None = None
-    retainment_period: int | None = None
+    retainment_period: int | None = Field(default=None, ge=0)
     tables: list[str] | None = None
 
     @field_validator("purpose")
@@ -269,8 +269,8 @@ class ProductCreate(ModelMixin, BaseModel):
     source_last_updated: datetime | None = None
     refresh_period: RefreshPeriod | None = None
     owner: str | None = None
-    contact_email: str | None = None
-    data_steward: str | None = None
+    contact_email: EmailStr | Literal[""] | None = None
+    data_steward: EmailStr | Literal[""] | None = None
     services: list[DataService] | None = None
     endorsement: enums.EndorsementLevel | None = None
     access_url: str | None = None
@@ -324,8 +324,8 @@ class ProductUpdate(ModelMixin, BaseModel):
     source_last_updated: datetime | None = None
     refresh_period: RefreshPeriod | None = None
     owner: str | None = None
-    contact_email: str | None = None
-    data_steward: str | None = None
+    contact_email: EmailStr | Literal[""] | None = None
+    data_steward: EmailStr | Literal[""] | None = None
     endorsement: enums.EndorsementLevel | None = None
     access_url: str | None = None
     sources: list[int] | None = None

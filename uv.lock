@@ -1,5 +1,5 @@
 version = 1
-revision = 5
+revision = 3
 requires-python = ">=3.14, <4.0"
 
 [[package]]
@@ -136,6 +136,7 @@ dependencies = [
     { name = "django-healthchecks" },
     { name = "djangorestframework" },
     { name = "drf-spectacular" },
+    { name = "email-validator" },
     { name = "psycopg" },
     { name = "pydantic", extra = ["email"] },
     { name = "python-dateutil" },
@@ -179,6 +180,7 @@ requires-dist = [
     { name = "django-healthchecks", specifier = "==1.6.0" },
     { name = "djangorestframework", specifier = "==3.18.3" },
     { name = "drf-spectacular", specifier = "==0.30.0" },
+    { name = "email-validator", specifier = ">=2.3.0" },
     { name = "psycopg", specifier = "==3.3.9" },
     { name = "pydantic", extras = ["email"], specifier = "==2.14.4" },
     { name = "python-dateutil", specifier = "==4.0.0" },
