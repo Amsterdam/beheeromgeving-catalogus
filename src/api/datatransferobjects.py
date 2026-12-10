@@ -83,8 +83,8 @@ class TeamCreate(ModelMixin, BaseModel):
     name: str
     acronym: str
     po_name: str
-    po_email: EmailStr
-    contact_email: EmailStr
+    po_email: EmailStr | Literal[""]
+    contact_email: EmailStr | Literal[""]
     scope: str
 
 
@@ -95,7 +95,7 @@ class Team(IdMixin, ModelMixin, BaseModel):
     name: str
     acronym: str
     po_name: str
-    contact_email: EmailStr
+    contact_email: EmailStr | Literal[""]
     scope: str
 
 
@@ -106,8 +106,8 @@ class TeamPartial(ModelMixin, BaseModel):
     description: str | None = None
     acronym: str | None = None
     po_name: str | None = None
-    po_email: EmailStr | None = None
-    contact_email: EmailStr | None = None
+    po_email: EmailStr | Literal[""] | None = None
+    contact_email: EmailStr | Literal[""] | None = None
     scope: str | None = None
 
 
@@ -269,8 +269,8 @@ class ProductCreate(ModelMixin, BaseModel):
     source_last_updated: datetime | None = None
     refresh_period: RefreshPeriod | None = None
     owner: str | None = None
-    contact_email: EmailStr | None = None
-    data_steward: EmailStr | None = None
+    contact_email: EmailStr | Literal[""] | None = None
+    data_steward: EmailStr | Literal[""] | None = None
     services: list[DataService] | None = None
     endorsement: enums.EndorsementLevel | None = None
     access_url: str | None = None
@@ -324,8 +324,8 @@ class ProductUpdate(ModelMixin, BaseModel):
     source_last_updated: datetime | None = None
     refresh_period: RefreshPeriod | None = None
     owner: str | None = None
-    contact_email: EmailStr | None = None
-    data_steward: EmailStr | None = None
+    contact_email: EmailStr | Literal[""] | None = None
+    data_steward: EmailStr | Literal[""] | None = None
     endorsement: enums.EndorsementLevel | None = None
     access_url: str | None = None
     sources: list[int] | None = None
