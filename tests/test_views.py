@@ -2565,6 +2565,18 @@ class TestViews:
         assert response.status_code == 400
         assert "Filename must end with one of the following extensions" in response.data
 
+    def test_distribution_filename_without_extension(
+        self, orm_product, orm_other_team, client_with_token
+    ):
+        contract_id = orm_product.contracts.first().id
+        data = {"format": "csv", "type": "F", "filename": "testcsv"}
+        response = client_with_token([orm_other_team.scope]).post(
+            f"/products/{orm_product.id}/contracts/{contract_id}/distributions",
+            data=data,
+        )
+        assert response.status_code == 400
+        assert "Filename must end with one of the following extensions" in response.data
+
     def test_distribution_update(self, orm_draft_product, orm_team, client_with_token):
         contract_id = orm_draft_product.contracts.first().id
         distribution_id = orm_draft_product.contracts.first().distributions.first().id

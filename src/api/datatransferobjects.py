@@ -152,11 +152,11 @@ class DistributionCreateOrUpdate(ModelMixin, BaseModel):
     def validate_filename_extension(cls, value: str) -> str | None:
         """Check if the filename has an extension equal to one of the accepted formats"""
 
-        extensions = tuple(format_type.value for format_type in enums.FileFormatType)
+        extensions = tuple(f".{format_type.value}" for format_type in enums.FileFormatType)
 
         if value is not None and not value.lower().endswith(extensions):
             raise ValueError(
-                f"Filename must end with one of the following extensions: {''.join(extensions)}"
+                f"Filename must end with one of the following extensions: {', '.join(extensions)}"
             )
         return value
 
