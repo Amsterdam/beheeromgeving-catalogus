@@ -14,20 +14,6 @@ if TYPE_CHECKING:
     from beheeromgeving.models import DataContract as ORMDataContract
     from beheeromgeving.models import Product as ORMProduct
 
-ALLOWED_EXTENSIONS = (
-    ".docx",
-    ".pdf",
-    ".csv",
-    ".txt",
-    ".json",
-    ".geojson",
-    ".xlsx",
-    ".zip",
-    ".shp",
-    ".dgn",
-    ".gpkg",
-)
-
 
 @overload
 def to_response_object(obj: Sequence[BaseObject], dto_type: str | None = None) -> list[dict]: ...
@@ -165,10 +151,12 @@ class DistributionCreateOrUpdate(ModelMixin, BaseModel):
     @field_validator("filename")
     def validate_filename_extension(cls, value: str) -> str | None:
         """Check if the filename has an extension equal to one of the accepted formats"""
-        if value is not None and not value.lower().endswith(ALLOWED_EXTENSIONS):
+
+        extensions = tuple(format_type.value for format_type in enums.FileFormatType)
+
+        if value is not None and not value.lower().endswith(extensions):
             raise ValueError(
-                f"Filename must end with one of the following "
-                f"extensions: {''.join(ALLOWED_EXTENSIONS)}"
+                f"Filename must end with one of the following extensions: {''.join(extensions)}"
             )
         return value
 
