@@ -8,7 +8,7 @@ author_email = "datapunt@amsterdam.nl"
 requires-python = ">=3.14,<4.0"
 context = "."
 dependencies = [
-    "azure-identity==1.27.0",
+    "azure-identity==1.27.1",
     "azure-monitor-opentelemetry==1.8.12",
     "datapunt-authorization-django==3.1.0",
     "django==5.2.20",
@@ -18,7 +18,7 @@ dependencies = [
     "djangorestframework==3.18.3",
     "drf-spectacular==0.30.0",
     "email-validator>=2.3.0",
-    "psycopg==3.3.9",
+    "psycopg==3.3.10",
     "pydantic[email]==2.14.4",
     "python-dateutil==4.0.0",
     "python-json-logger==4.2.0",
@@ -45,8 +45,8 @@ dev = [
     "pytest-django==4.14.0",
     "pytest-sugar==1.1.1",
     "requests-mock==1.12.1",
-    "ruff==0.17.6",
-    "termcolor==3.3.0",
+    "ruff==0.17.7",
+    "termcolor==3.4.0",
     "ty>=0.0.69",
 ]
 
