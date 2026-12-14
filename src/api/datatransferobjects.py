@@ -142,11 +142,23 @@ class SetState(ModelMixin, BaseModel):
 class DistributionCreateOrUpdate(ModelMixin, BaseModel):
     access_url: str | None = None
     download_url: str | None = None
-    format: str | None = None
+    format: enums.FileFormatType | None = None
     filename: str | None = None
     type: enums.DistributionType | None = None
     refresh_period: RefreshPeriod | None = None  # Hoort volgens DCAT op Dataset
     crs: list[enums.CoordRefSystem] | None = None
+
+    @field_validator("filename")
+    def validate_filename_extension(cls, value: str) -> str | None:
+        """Check if the filename has an extension equal to one of the accepted formats"""
+
+        extensions = tuple(f".{format_type.value}" for format_type in enums.FileFormatType)
+
+        if value is not None and not value.lower().endswith(extensions):
+            raise ValueError(
+                f"Filename must end with one of the following extensions: {', '.join(extensions)}"
+            )
+        return value
 
 
 class Distribution(IdMixin, DistributionCreateOrUpdate):

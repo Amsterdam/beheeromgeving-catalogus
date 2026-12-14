@@ -794,7 +794,7 @@ class DataContractRevisionDistribution(models.Model):
         max_length=10,
         blank=True,
         null=True,
-        help_text="Het bestandsformaat: CSV, CAD, etc.",
+        help_text="Het bestandsformaat: CSV, PDF, etc.",
     )
     filename = models.CharField(
         _("Bestandsnaam"),
@@ -942,7 +942,7 @@ class Distribution(models.Model):
         max_length=10,
         blank=True,
         null=True,
-        help_text="Het bestandsformaat: CSV, CAD, etc.",
+        help_text="Het bestandsformaat: CSV, PDF, etc.",
     )
     filename = models.CharField(
         _("Bestandsnaam"),

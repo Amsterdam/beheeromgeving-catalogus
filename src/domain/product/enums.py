@@ -91,6 +91,20 @@ class DistributionType(StrChoicesEnum):
     REPORT = "R"
 
 
+class FileFormatType(StrChoicesEnum):
+    CSV = "csv"
+    DOCX = "docx"
+    PDF = "pdf"
+    TXT = "txt"
+    JSON = "json"
+    GEOJSON = "geojson"
+    XLSX = "xlsx"
+    ZIP = "zip"
+    SHP = "shp"
+    DGN = "dgn"
+    GPKG = "gpkg"
+
+
 class CoordRefSystem(StrChoicesEnum):
     RD = "RD"
     ETRS89 = "ETRS89"
