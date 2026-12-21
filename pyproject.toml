@@ -36,7 +36,7 @@ dependencies = [
 dev = [
     "debugpy==1.8.22",
     "django-coverage-plugin==3.2.2",
-    "django-debug-toolbar==8.0.0",
+    "django-debug-toolbar==9.0.0",
     "django-extensions==4.1",
     "django-stubs==5.2.9",
     "pre-commit==4.7.0",
