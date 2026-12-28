@@ -30,11 +30,10 @@ Table Product {
   contact_email             email
   data_steward              email [Note: "Email of the data steward responsible for this product"]
   schema_url                URL [Note: "Alleen voor dataproducten"]
-  language                  "Language Code" [Note: "ISO 639-1, Alleen voor dataproducten"]
+  language                  Language [Note: "Alleen voor dataproducten"]
   is_geo                    boolean [Note: "Uit amsterdam schema, Alleen voor dataproducten"]
-  endorsement               string
+  endorsement               EndorsementLevel
   sources                   Product[] [ref: < Product.id]
-  services                  DataService[] [ref: - DataService.id]
 }
 
 
@@ -59,8 +58,10 @@ enum publicationStatus {
   "draft"
   "in_review"
   "approved"
+  "internally_published"
   "published"
   "expired"
+  "deleted"
 }
 
 enum privacyLevel {
@@ -80,40 +81,69 @@ Table Team {
   po_name                 string
 }
 
-
 enum productType {
-  "Informatieproduct"
-  "Dataproduct"
+  "Informatieproduct" [note: "Een informatieproduct (PowerBI product) presenteert informatie uit 1 of meer datasets voor een specifiek doel"]
+  "Dataproduct" [note: "Een dataproduct bevat data uit een dataset voor een specifiek doel"]
 }
 
 Table Distribution {
   id                  int [pk]
-  contract            DataContract [ref: > DataContract.id]
+  contract            DataContract [ref: > DataContract.id, not null]
   type                DistributionType
-  format              string [Note: "MIME-type"]
+  format              FileFormatType
+  filename            string
   download_url        URL
   access_url          URL
   refresh_period      string
-  crs                 list [CRS]
+  crs                 CRS[] [Note: "A distribution can support multiple coordinate reference systems"]
 }
 
 Table DataService {
   id                  int [pk]
-  type                DataServiceType
-  endpoint_url        URL
+  type                DataServiceType [null]
+  endpoint_url        URL [null]
+  product             Product [ref: > Product.id]
 }
 
 enum DistributionType {
   "Dashboard"
-  "Map"
-  "Bestand"
-  "Bestand,custom"
+  "Folder"
+  "File"
+  "Custom"
+  "Report"
 }
 
 enum DataServiceType {
-  "REST/JSON"
+  "REST"
   "WMS"
+  "WMTS"
   "WFS"
+  "MVT"
+  "ATOM"
+}
+
+enum FileFormatType {
+  "csv"
+  "docx"
+  "pdf"
+  "txt"
+  "json"
+  "geojson"
+  "xlsx"
+  "zip"
+  "shp"
+  "dgn"
+  "gpkg"
+}
+
+enum Language {
+  "NL"
+  "EN"
+}
+
+enum EndorsementLevel {
+  "Certified"
+  "Promoted"
 }
 
 // Items uit landelijke standaard lijst
@@ -150,3 +180,5 @@ enum CRS {
   "ETRS89"
   "UTM35S"
 }
+// note: CRS staat voor Coordinate Reference System, oftewel het coördinatenreferentiesysteem dat wordt gebruikt voor geografische data.
+
