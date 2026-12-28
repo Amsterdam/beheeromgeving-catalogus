@@ -1,32 +1,47 @@
 // DBML Docs: https://dbml.dbdiagram.io/docs
 // DCAT NL 3: https://docs.geostandaarden.nl/dcat/dcat-ap-nl30/
 
+// Note: This model describes the metadata model of the catalog system, detailing how different entities such as teams, products, distributions, and services are related and structured.
+// The entities in this model describe what data is made available (dataproducts) by whom (teams) for what purpose (data contracts) in what form (distributions) and how it can be accessed (data services).
+
+// It does not define the actual data contained within the distributions or services, only their metadata and relationships.
+// It is intended to show the conceptual structure of the catalog metadata rather than the actual implementation details like revisions.
+
+// The model follows the DCAT NL 3 standard for catalog metadata representation.
+// It is intended for use within the Amsterdam data catalog context and may include specific extensions or adaptations relevant to this environment.
+
+// Start of datamodel definitions
+
 // Datacontract and product combined form a dcat:dataset
 Table Product {
   id                        int [pk]
   name                      string
+  description               string 
+  other_identifier          string [Note: "Identifier for this product in source system"]
   type                      productType
   themes                    Themas[] [Note: "Array of enum not supported by dbml"]
   last_updated              datetime
+  source_last_updated       datetime
   refresh_period            dict [Note: '{"frequency": int, "unit": periodString}']
   team                      Team [ref: > Team.id]
   publication_status        publicationStatus
+  publication_date          datetime [Note: "Date when the product was published"]
   owner                     string [Note: "Default PO dataTeam"]
   contact_email             email
-  data_steward              email
+  data_steward              email [Note: "Email of the data steward responsible for this product"]
   schema_url                URL [Note: "Alleen voor dataproducten"]
   language                  "Language Code" [Note: "ISO 639-1, Alleen voor dataproducten"]
   is_geo                    boolean [Note: "Uit amsterdam schema, Alleen voor dataproducten"]
+  endorsement               string
   sources                   Product[] [ref: < Product.id]
-  services                  DataService[] [ref: < DataService.id]
-  Note: 'Product kan een dataproduct of een informatieproduct (PowerBI dashboard) zijn'
-  Note: 'Een dataproduct bevat data uit een (subset van) een dataset voor een specifiek doel'
-  Note: 'Een informatieproduct (PowerBI product) presenteert informatie uit 1 of meer datasets voor een specifiek doel'
+  services                  DataService[] [ref: - DataService.id]
 }
+
 
 Table DataContract [Note: "Datacontract"] {
   id                          integer [primary key]
   publication_status          publicationStatus
+  publication_date            datetime
   purpose                     string [note: "Doelbinding"]
   name                        string [note: "Naam van het contract"]
   privacy_level               privacyLevel
@@ -34,9 +49,10 @@ Table DataContract [Note: "Datacontract"] {
   retainment_period           integer [Note: 'in maanden']
   start_date                  date
   last_updated                datetime
-  product                     Product [ref: > Product.id]
-  scope                       URL
-  Note: 'Een datacontract bevat de leverings voorwaarden en doelbinding'
+  product                     Product [ref: > Product.id, not null]
+  scopes                      string[] [Note: "Scope ids die nodig zijn voor het datacontract. Data waarvoor andere scopes nodig zijn vallen buiten dit contract"]
+  tables                      string[] [Note: "Ids van tabellen binnen het product die deel uitmaken van het datacontract"]
+  Note: 'Een datacontract bevat de leverings voorwaarden en  voor een (subset van) een dataproduct tbv. een specifiek doel'
 }
 
 enum publicationStatus {
