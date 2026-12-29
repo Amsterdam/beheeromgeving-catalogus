@@ -16,7 +16,7 @@
 Table Product {
   id                        int [pk]
   name                      string
-  description               string 
+  description               string
   other_identifier          string [Note: "Identifier for this product in source system"]
   type                      productType
   themes                    Themas[] [Note: "Array of enum not supported by dbml"]
@@ -181,4 +181,3 @@ enum CRS {
   "UTM35S"
 }
 // note: CRS staat voor Coordinate Reference System, oftewel het coördinatenreferentiesysteem dat wordt gebruikt voor geografische data.
-
