@@ -5,6 +5,9 @@ The entities in the catalogue have required (at creation) and optional fields an
 This file covers the live `Product`, `DataContract`, `Team`, `Distribution`, and
 `DataService` entities. Revision entities are excluded.
 
+The Application integration column is a proposal, not implemented behavior.
+The existing Information product and Dataproduct requirements remain unchanged.
+
 * **🟢 Required** means the entity needs the field or relationship; system-generated values
 do not need to be supplied by a user.
 * **⚪ Optional** means the field may be absent.
@@ -17,34 +20,49 @@ A product published in the catalog owned by a team. Describes *what* is being pu
 
 **Information product:** Presents information from one or more dataproducts for a specific purpose, such as a PowerBI dashboard.
 
+**Application integration (proposed):** Describes an integration between applications,
+including its lifecycle and an optional link to its documentation. It may only be
+published internally.
 
-| Field | Information product | Dataproduct |
-| --- | --- | --- |
-| `id` | 🟢 Required (system-generated) | 🟢 Required (system-generated) |
-| `type` | 🟢 Required to identify the product type | 🔵 Required for publication |
-| `team` | 🟢 Required | 🟢 Required |
-| `last_updated` | 🟢 Required (system default) | 🟢 Required (system default) |
-| `created_at` | 🟢 Required (system-generated) | 🟢 Required (system-generated) |
-| `name` | ⚪ Optional | 🔵 Required for publication |
-| `description` | ⚪ Optional | 🔵 Required for publication |
-| `themes` | ⚪ Optional | 🔵 Required for publication |
-| `contact_email` | ⚪ Optional (defaults to the team's contact email) | 🔵 Required for publication (defaults to the team's contact email) |
-| `refresh_period` | ⚪ Optional | 🔵 Required for publication |
-| `language` | ⚪ Optional | 🔵 Required for publication |
-| `is_geo` | ⚪ Optional | 🔵 Required for publication |
-| `contracts` | ⚪ Optional | 🔵 Required for publication: at least one published contract |
-| `other_identifier` | ⚪ Optional | ⚪ Optional |
-| `source_last_updated` | ⚪ Optional | ⚪ Optional |
-| `owner` | ⚪ Optional (defaults to the team's product owner) | ⚪ Optional (defaults to the team's product owner) |
-| `data_steward` | ⚪ Optional | ⚪ Optional |
-| `publication_status` | ⚪ Optional (set to draft on creation) | ⚪ Optional (set to draft on creation) |
-| `publication_date` | ⚪ Optional (set on publication) | ⚪ Optional (set on publication) |
-| `last_editor` | ⚪ Optional (system default) | ⚪ Optional (system default) |
-| `schema_url` | ⚪ Optional | ⚪ Optional |
-| `endorsement` | ⚪ Optional | ⚪ Optional |
-| `sources` | ⚪ Optional | ⚪ Optional |
-| `sinks` | ⚪ Optional | ⚪ Optional |
-| `services` | ⚪ Optional | ⚪ Optional |
+
+| Field | Information product | Dataproduct | Application integration (proposed) |
+| --- | --- | --- | --- |
+| `id` | 🟢 Required (system-generated) | 🟢 Required (system-generated) |🟢 Required (system-generated) |
+| `type` | 🟢 Required to identify the product type | 🔵 Required for publication | 🟢 Required to identify the product type |
+| `team` | 🟢 Required | 🟢 Required | 🟢 Required |
+| `last_updated` | 🟢 Required (system default) | 🟢 Required (system default) | 🟢 Required (system default) |
+| `created_at` | 🟢 Required (system-generated) | 🟢 Required (system-generated) | 🟢 Required (system-generated) |
+| `lifecycle_status*` | Not applicable | Not applicable | 🟢 Required (defaults to `available`) |
+| `publication_status` | 🟢 Required (set to draft on creation) | 🟢 Required (set to draft on creation) | 🟢 Required (set to draft on creation); only `internally_published` is permitted for publication |
+| `name` | ⚪ Optional | 🔵 Required for publication | 🔵 Required for publication |
+| `description` | ⚪ Optional | 🔵 Required for publication | 🔵 Required for publication |
+| `themes` | ⚪ Optional | 🔵 Required for publication | 🔵 Required for publication (optional for candidate) |
+| `contact_email` | ⚪ Optional (defaults to the team's contact email) | 🔵 Required for publication (defaults to the team's contact email) | 🔵 Required for publication |
+| `refresh_period` | ⚪ Optional | 🔵 Required for publication | Not applicable |
+| `language` | ⚪ Optional | 🔵 Required for publication | Not applicable |
+| `is_geo` | ⚪ Optional | 🔵 Required for publication | Not applicable |
+| `contracts` | ⚪ Optional | 🔵 Required for publication: at least one published contract | 🔵 Required for publication: one published contract |
+| `other_identifier` | ⚪ Optional | ⚪ Optional | 🔵 Required for publication (optional for candidate) |
+| `owner` | ⚪ Optional (defaults to the team's product owner) | ⚪ Optional (defaults to the team's product owner) | 🔵 Required for publication |
+| `services` | ⚪ Optional | ⚪ Optional | 🔵 Required for publication |
+| `source_last_updated` | ⚪ Optional | ⚪ Optional |  Not applicable |
+| `data_steward` | ⚪ Optional | ⚪ Optional | ⚪ Optional |
+| `publication_date` | ⚪ Optional (set on publication) | ⚪ Optional (set on publication) | ⚪ Optional (set on publication) |
+| `last_editor` | ⚪ Optional (system default) | ⚪ Optional (system default) | ⚪ Optional (system default) |
+| `schema_url` | ⚪ Optional | ⚪ Optional | ⚪ Optional |
+| `endorsement` | Not applicable | ⚪ Optional | Not applicable |
+| `sources` | ⚪ Optional | ⚪ Optional | ⚪ Optional |
+| `sinks` | ⚪ Optional | ⚪ Optional | ⚪ Optional |
+| `documentation_url*` | ⚪ Optional | ⚪ Optional | ⚪ Optional |
+
+`lifecycle_status` is an enum with the values `candidate`, `under development`, and
+`available`. It describes the integration's lifecycle independently of its publication
+status. The new `lifecycle_status` and `documentation_url` fields apply only to
+Application integrations.
+
+Other Product field requirements and the use of distributions and services by
+Application integrations are not yet specified by this proposal. Their DataContract
+field requirements follow those of Information products.
 
 ## DataContract
 A Datacontract describes *why* (for what purpose) and under what conditions (a subset of) a product is published.
@@ -53,26 +71,27 @@ A Datacontract describes *why* (for what purpose) and under what conditions (a s
 
 **Information product:** A single contract for the entire product.
 
+**Integration product:** A single contract for the entire product.
 
-| Field | Information product | Dataproduct |
-| --- | --- | --- |
-| `id` | 🟢 Required (system-generated) | 🟢 Required (system-generated) |
-| `product` | 🟢 Required | 🟢 Required |
-| `last_updated` | 🟢 Required (system default) | 🟢 Required (system default) |
-| `created_at` | 🟢 Required (system-generated) | 🟢 Required (system-generated) |
-| `name` | ⚪ Optional | 🔵 Required for publication |
-| `purpose` | ⚪ Optional | 🔵 Required for publication |
-| `privacy_level` | ⚪ Optional | 🔵 Required for publication |
-| `confidentiality` | ⚪ Optional | 🔵 Required for publication |
-| `retainment_period` | ⚪ Optional | 🔵 Required for publication |
-| `start_date` | ⚪ Optional | 🔵 Required for publication |
-| `scopes` | ⚪ Optional | 🔵 Required for publication |
-| `publication_status` | ⚪ Optional | ⚪ Optional |
-| `publication_date` | ⚪ Optional (set on publication) | ⚪ Optional (set on publication) |
-| `last_editor` | ⚪ Optional (system default) | ⚪ Optional (system default) |
-| `tables` | ⚪ Optional | ⚪ Optional |
-| `distributions` | ⚪ Optional | ⚪ Optional |
-| `schema_url` | ⚪ Optional (derived from product schema and contract scope/table selection) | ⚪ Optional (derived from product schema and contract scope/table selection) |
+| Field | Information product | Dataproduct | Application integration (proposed) |
+| --- | --- | --- | --- |
+| `id` | 🟢 Required (system-generated) | 🟢 Required (system-generated) | 🟢 Required (system-generated) |
+| `product` | 🟢 Required | 🟢 Required | 🟢 Required |
+| `last_updated` | 🟢 Required (system default) | 🟢 Required (system default) | 🟢 Required (system default) |
+| `created_at` | 🟢 Required (system-generated) | 🟢 Required (system-generated) | 🟢 Required (system-generated) |
+| `name` | ⚪ Optional | 🔵 Required for publication | 🔵 Required for publication |
+| `purpose` | ⚪ Optional | 🔵 Required for publication | 🔵 Required for publication |
+| `privacy_level` | ⚪ Optional | 🔵 Required for publication | 🔵 Required for publication |
+| `confidentiality` | ⚪ Optional | 🔵 Required for publication | 🔵 Required for publication |
+| `retainment_period` | ⚪ Optional | 🔵 Required for publication | ⚪ Optional |
+| `start_date` | ⚪ Optional | 🔵 Required for publication | ⚪ Optional |
+| `scopes` | ⚪ Optional | 🔵 Required for publication | ⚪ Optional |
+| `publication_status` | ⚪ Optional | ⚪ Optional | ⚪ Optional |
+| `publication_date` | ⚪ Optional (set on publication) | ⚪ Optional (set on publication) | ⚪ Optional (set on publication) |
+| `last_editor` | ⚪ Optional (system default) | ⚪ Optional (system default) | ⚪ Optional (system default) |
+| `tables` | ⚪ Optional | ⚪ Optional | ⚪ Optional |
+| `distributions` | ⚪ Optional | ⚪ Optional | ⚪ Optional |
+| `schema_url` | ⚪ Optional (derived from product schema and contract scope/table selection) | ⚪ Optional (derived from product schema and contract scope/table selection) | ⚪ Optional (derived from product schema and contract scope/table selection) |
 
 ## Shared entities
 
@@ -103,6 +122,10 @@ Distribution `format` accepts `csv`, `docx`, `pdf`, `txt`, `json`, `geojson`, `x
 
 ## Publication rules
 
+- **Proposed:** Application integrations may only be internally published; external
+  publication is not permitted. `lifecycle_status` is required and defaults to
+  `available`; `documentation_url` is optional. No lifecycle-specific publication
+  restrictions are proposed.
 - For an externally published Dataproduct, the application checks that `name`,
   `description`, `type`, `team`, `language`, `is_geo`, `themes`, `refresh_period`, and
   `contact_email` are not null, and that at least one contract is published. Dataproducts
