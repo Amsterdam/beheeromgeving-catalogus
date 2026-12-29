@@ -33,6 +33,8 @@ Table Product {
   language                  Language [Note: "Alleen voor dataproducten"]
   is_geo                    boolean [Note: "Uit amsterdam schema, Alleen voor dataproducten"]
   endorsement               EndorsementLevel
+  lifecycle_status          LifecycleStatus [default: 'available', Note: "Proposal: required for Application integrations; not applicable to other product types"]
+  documentation_url         URL [Note: "Proposal: optional documentation link for Application integrations"]
   sources                   Product[] [ref: < Product.id]
 }
 
@@ -84,6 +86,14 @@ Table Team {
 enum productType {
   "Informatieproduct" [note: "Een informatieproduct (PowerBI product) presenteert informatie uit 1 of meer datasets voor een specifiek doel"]
   "Dataproduct" [note: "Een dataproduct bevat data uit een dataset voor een specifiek doel"]
+  "Application integration" [note: "Proposal: an integration between applications; may only be internally published"]
+}
+
+// Proposal: lifecycle of an Application integration, independent of publication status.
+enum LifecycleStatus {
+  "candidate"
+  "under development"
+  "available"
 }
 
 Table Distribution {
